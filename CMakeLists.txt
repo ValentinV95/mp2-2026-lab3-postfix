@@ -1,5 +1,6 @@
-cmake_minimum_required(VERSION 2.8)
+cmake_minimum_required(VERSION 3.14)
 
+project(PostfixLab)
 include_directories(include gtest)
 
 # BUILD
