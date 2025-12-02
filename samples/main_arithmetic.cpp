@@ -1,6 +1,13 @@
 // реализация пользовательского приложения
-
+#include "arithmetic.h"
+#include<iostream>
 int main()
 {
-  return 0;
+
+	
+	std::string s;
+	std::cin >> s;
+	TPostfix t(s);
+	std::cout << t.solve();
+	return 0;
 }
