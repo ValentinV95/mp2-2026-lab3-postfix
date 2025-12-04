@@ -1,1 +1,39 @@
-// объявление функций и классов для вычисления арифметических выражений
+
+#ifndef __POSTFIX_H__
+#define __POSTFIX_H__
+#include <stack.h>
+#include <string>
+
+using namespace std;
+
+enum TokenType {
+    EMPTY,
+    COMMA, LEFT_BRACKET, RIGHT_BRACKET,
+    NUMBER, PI, E, X, Y, Z,
+    PLUS, MINUS, MUL, DIV, UNARY_MINUS, POW, 
+    SQRT, LN, LOG2, LOG10,
+    SIN, COS, TAN, ACOS, ASIN, ATAN
+};
+
+struct var {
+    bool given;
+    double val;
+    var() :given(false) {};
+    var(double t) :given(true), val(t) {}
+};
+
+struct token {
+    TokenType type;
+    double value;
+    int kind; //0 - РїСѓСЃС‚РѕС‚Р° Рё Р»РµРІР°СЏ СЃРєРѕР±РєР°, 1 - РїРµСЂРµРјРµРЅРЅС‹Рµ, С‡РёСЃР»Р°, РєРѕРЅСЃС‚Р°РЅС‚С‹ Рё РїСЂР°РІР°СЏ СЃРєРѕР±РєР°, 2 - + Рё -, 3 - * Рё /, 4 - СѓРЅР°СЂРЅС‹Р№ РјРёРЅСѓСЃ, 5 - С„СѓРЅРєС†РёРё
+    token(TokenType t = EMPTY, int pr = 0, double val = 0) noexcept :type(t), value(val), kind(pr) {}
+};//РЈ РѕРїРµСЂР°С‚РѕСЂРѕРІ value РІСЃРµРіРґР° СЂР°РІРЅРѕ 0, kind - РїСЂРёРѕСЂРёС‚РµС‚ РѕРїРµСЂР°С†РёРё
+
+class postfix {
+private:
+    stack<token> tokens;
+public:
+    postfix(const string& s);
+    double calculate(var x = var(), var y = var(), var z = var());
+};
+#endif
