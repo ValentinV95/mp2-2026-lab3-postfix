@@ -1,0 +1,11 @@
+C:/Users/N1/source/repos/lab3-postfix_my/out/build/x64-Debug/CMakeFiles/edit_cache.dir
+C:/Users/N1/source/repos/lab3-postfix_my/out/build/x64-Debug/CMakeFiles/rebuild_cache.dir
+C:/Users/N1/source/repos/lab3-postfix_my/out/build/x64-Debug/samples/CMakeFiles/postfix.dir
+C:/Users/N1/source/repos/lab3-postfix_my/out/build/x64-Debug/samples/CMakeFiles/edit_cache.dir
+C:/Users/N1/source/repos/lab3-postfix_my/out/build/x64-Debug/samples/CMakeFiles/rebuild_cache.dir
+C:/Users/N1/source/repos/lab3-postfix_my/out/build/x64-Debug/test/CMakeFiles/postfix_test.dir
+C:/Users/N1/source/repos/lab3-postfix_my/out/build/x64-Debug/test/CMakeFiles/edit_cache.dir
+C:/Users/N1/source/repos/lab3-postfix_my/out/build/x64-Debug/test/CMakeFiles/rebuild_cache.dir
+C:/Users/N1/source/repos/lab3-postfix_my/out/build/x64-Debug/gtest/CMakeFiles/gtest.dir
+C:/Users/N1/source/repos/lab3-postfix_my/out/build/x64-Debug/gtest/CMakeFiles/edit_cache.dir
+C:/Users/N1/source/repos/lab3-postfix_my/out/build/x64-Debug/gtest/CMakeFiles/rebuild_cache.dir

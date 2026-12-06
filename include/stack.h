@@ -1,9 +1,96 @@
-// объявление и реализация шаблонного стека
-// стек поддерживает операции: 
-// - вставка элемента, 
-// - извлечение элемента, 
-// - просмотр верхнего элемента (без удаления)
-// - проверка на пустоту, 
-// - получение количества элементов в стеке
-// - очистка стека
-// при вставке в полный стек должна перевыделяться память
+п»ї// РѕР±СЉСЏРІР»РµРЅРёРµ Рё СЂРµР°Р»РёР·Р°С†РёСЏ С€Р°Р±Р»РѕРЅРЅРѕРіРѕ СЃС‚РµРєР°
+// СЃС‚РµРє РїРѕРґРґРµСЂР¶РёРІР°РµС‚ РѕРїРµСЂР°С†РёРё: 
+// - РІСЃС‚Р°РІРєР° СЌР»РµРјРµРЅС‚Р°, 
+// - РёР·РІР»РµС‡РµРЅРёРµ СЌР»РµРјРµРЅС‚Р°, 
+// РµСЃС‚СЊ - РїСЂРѕСЃРјРѕС‚СЂ РІРµСЂС…РЅРµРіРѕ СЌР»РµРјРµРЅС‚Р° (Р±РµР· СѓРґР°Р»РµРЅРёСЏ)
+// РµСЃС‚СЊ - РїСЂРѕРІРµСЂРєР° РЅР° РїСѓСЃС‚РѕС‚Сѓ, 
+// РµСЃС‚СЊ - РїРѕР»СѓС‡РµРЅРёРµ РєРѕР»РёС‡РµСЃС‚РІР° СЌР»РµРјРµРЅС‚РѕРІ РІ СЃС‚РµРєРµ
+// РµСЃС‚СЊ - РѕС‡РёСЃС‚РєР° СЃС‚РµРєР°
+// РїСЂРё РІСЃС‚Р°РІРєРµ РІ РїРѕР»РЅС‹Р№ СЃС‚РµРє РґРѕР»Р¶РЅР° РїРµСЂРµРІС‹РґРµР»СЏС‚СЊСЃСЏ РїР°РјСЏС‚СЊ
+
+#ifndef __Stack_H__
+#define __Stack_H__
+
+#include <stdexcept>
+#include <algorithm>
+
+const int MAX_STACK_SIZE = 10000000;
+
+template<typename T>
+class TStack
+{
+	int top;                               //РІРµСЂС€РёРЅР° СЃС‚СЌРєР°
+	size_t memSize;                        //СЂР°Р·РјРµСЂ СЃС‚СЌРєР°
+	T* pMem;                               //СЌР»РµРјРµРЅС‚С‹ РІ СЃС‚СЌРєРµ
+
+public:
+	TStack(size_t _mem = 1) : top(-1) {   //РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ СЃРѕР·РґР°РЅРёСЏ СЃ РЅР°С‡Р°Р»СЊРЅС‹РјРё РїР°СЂР°РјРµС‚СЂР°РјРё
+		if ((_mem > 0) && (_mem <= MAX_STACK_SIZE)) {
+			memSize = _mem;
+			pMem = new T[memSize];
+		}
+		else
+			throw std::invalid_argument("Size of stack should be between 1 and MAX_STACK_SIZE");
+	}
+
+	~TStack() { delete[] pMem; }
+
+
+	TStack(const TStack& other): top(other.top), memSize(other.memSize), pMem(new T[memSize]) {   //РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РєРѕРїРёСЂРѕРІР°РЅРёСЏ
+		if (top >= 0) {
+			std::copy(other.pMem, other.pMem + top + 1, pMem);
+		}
+	}
+
+
+	TStack(TStack&& temp): top(temp.top), memSize(temp.memSize), pMem(temp.pMem) {    //РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РїРµСЂРµРјРµС‰РµРЅРёСЏ
+		temp.pMem = nullptr;
+		temp.top = -1;
+		temp.memSize = 0;
+	}
+
+	//СЂР°Р·РјРµСЂ Рё РїСЂРѕРІРµСЂРєР° РЅР° РїСѓСЃС‚РѕС‚Сѓ
+	size_t size() const { return top + 1; }
+	bool IsEmpty() const { return top == -1; }
+
+	T Top() const {   //РїСЂРѕСЃРјРѕС‚СЂ РІРµСЂС…РЅРµРіРѕ СЌР»РµРјРµРЅС‚Р° 
+		if (IsEmpty())
+			throw std::out_of_range("Stack is empty");
+		return pMem[top];
+	}
+
+	T Pop() {   //РёР·РІР»РµС‡РµРЅРёРµ СЌР»РµРјРµРЅС‚Р°
+		if (IsEmpty())
+			throw std::out_of_range("Stack is empty");
+		return pMem[top--];
+	}
+
+	void Push(const T& val) {   //РІСЃС‚Р°РІРєР° СЌР»РµРјРµРЅС‚Р°
+		if (top + 1 == MAX_STACK_SIZE)
+			throw std::out_of_range("Stack is overflow");
+		
+		if (top == memSize - 1) {
+			if (memSize * 2 <= MAX_STACK_SIZE) {
+				T* tmpMem = new T[memSize * 2];
+				std::copy(pMem, pMem + memSize, tmpMem);
+				delete[] pMem;
+				pMem = tmpMem;
+				memSize *= 2;
+			}
+			else
+			{
+				T* tmpMem = new T[MAX_STACK_SIZE];
+				std::copy(pMem, pMem + memSize, tmpMem);
+				delete[] pMem;
+				pMem = tmpMem;
+				memSize = MAX_STACK_SIZE;
+			}
+		}
+		pMem[++top] = val;
+	}
+
+	void Clear() {   //РѕС‡РёСЃС‚РєР° СЃС‚СЌРєР°
+		top = -1;
+	}
+};
+#endif
