@@ -353,11 +353,18 @@ public:
                 }
                 tmp_num = "";
             }
-            else if (RPN_str[i] == ' ' && tmp_num != "" && op.find(RPN_str[i]) == string::npos) {
+            else if (!tmp_num.empty()) {
                 T num;
                 replace(tmp_num.begin(), tmp_num.end(), ',', '.');
+
                 istringstream stream(tmp_num);
                 stream >> num;
+
+                if (stream.fail() || !stream.eof()) {
+                    throw invalid_argument(
+                        "Невозможно преобразовать число " + tmp_num +" в указанный числовой тип");
+                }
+
                 stack_for_counting.push_back(num);
                 tmp_num = "";
             }
