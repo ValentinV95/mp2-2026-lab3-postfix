@@ -45,6 +45,37 @@ public:
         if (pt == pc && !rightAssoc(cur)) return true;
         return false;
     }
+    static std::string ParseNumber(const std::string& s, size_t& i) {
+        if (i >= s.size() || !(std::isdigit((unsigned char)s[i]) || s[i] == '.'))
+            return "";
+        std::string num;
+        int dots = 0;
+        bool has_digits = false;
+        while (i < s.size() &&
+            (std::isdigit((unsigned char)s[i]) || s[i] == '.')) {
+            if (s[i] == '.') ++dots; else has_digits = true;
+            num += s[i++];
+        }
+        if (dots > 1 || !has_digits)
+            throw std::runtime_error("bad number: " + num);
+        if (i < s.size() && (s[i] == 'e' || s[i] == 'E')) {
+            num += s[i++];
+            if (i < s.size() && (s[i] == '+' || s[i] == '-')) num += s[i++];
+            if (i >= s.size() || !std::isdigit((unsigned char)s[i]))
+                throw std::runtime_error("bad exponent in number: " + num);
+            while (i < s.size() && std::isdigit((unsigned char)s[i]))
+                num += s[i++];
+        }
+        return num;
+    }
+
+    static std::string ParseIdentifier(const std::string& s, size_t& i) {
+        if (i >= s.size() || !std::isalpha((unsigned char)s[i])) return "";
+        size_t start = i;
+        while (i < s.size() && std::isalpha((unsigned char)s[i])) i++;
+        return s.substr(start, i - start);
+    }
+
     void toPF() {
         stack_symbol.clr();
         PF_str.clear();
@@ -56,15 +87,7 @@ public:
             if (std::isspace(c)) continue;
 
             if (std::isdigit(c) || c == '.') {
-                std::string num;
-                int dots = 0;
-                while (i < main_str.size() &&
-                    (std::isdigit((unsigned char)main_str[i]) || main_str[i] == '.')) {
-                    if (main_str[i] == '.') ++dots;
-                    num += main_str[i++];
-                }
-                if (dots > 1)
-                    throw std::runtime_error("bad number: " + num);
+                std::string num = ParseNumber(main_str, i);
                 PF_str += num;
                 PF_str += ' ';
                 i--;
@@ -73,14 +96,10 @@ public:
             }
 
             if (std::isalpha(c)) {
-                std::string name;
-                while (i < main_str.size() && std::isalpha((unsigned char)main_str[i])) {
-                    name += main_str[i++];
-                }
+                std::string name = ParseIdentifier(main_str, i);
                 i--;
-                if (!isFunction(name)) {
+                if (!isFunction(name))
                     throw std::runtime_error("unknown function: " + name);
-                }
                 size_t j = i + 1;
                 while (j < main_str.size() && std::isspace((unsigned char)main_str[j])) ++j;
                 if (j >= main_str.size() || main_str[j] != '(')
@@ -89,6 +108,7 @@ public:
                 expect_operand = true;
                 continue;
             }
+
             if (c == '(') {
                 stack_symbol.push_back("(");
                 expect_operand = true;
