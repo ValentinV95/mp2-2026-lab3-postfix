@@ -1,9 +1,79 @@
-// объявление и реализация шаблонного стека
-// стек поддерживает операции: 
-// - вставка элемента, 
-// - извлечение элемента, 
-// - просмотр верхнего элемента (без удаления)
-// - проверка на пустоту, 
-// - получение количества элементов в стеке
-// - очистка стека
-// при вставке в полный стек должна перевыделяться память
+// РѕР±СЉСЏРІР»РµРЅРёРµ Рё СЂРµР°Р»РёР·Р°С†РёСЏ С€Р°Р±Р»РѕРЅРЅРѕРіРѕ СЃС‚РµРєР°
+// СЃС‚РµРє РїРѕРґРґРµСЂР¶РёРІР°РµС‚ РѕРїРµСЂР°С†РёРё: 
+// - РІСЃС‚Р°РІРєР° СЌР»РµРјРµРЅС‚Р°, 
+// - РёР·РІР»РµС‡РµРЅРёРµ СЌР»РµРјРµРЅС‚Р°, 
+// - РїСЂРѕСЃРјРѕС‚СЂ РІРµСЂС…РЅРµРіРѕ СЌР»РµРјРµРЅС‚Р° (Р±РµР· СѓРґР°Р»РµРЅРёСЏ)
+// - РїСЂРѕРІРµСЂРєР° РЅР° РїСѓСЃС‚РѕС‚Сѓ, 
+// - РїРѕР»СѓС‡РµРЅРёРµ РєРѕР»РёС‡РµСЃС‚РІР° СЌР»РµРјРµРЅС‚РѕРІ РІ СЃС‚РµРєРµ
+// - РѕС‡РёСЃС‚РєР° СЃС‚РµРєР°
+// РїСЂРё РІСЃС‚Р°РІРєРµ РІ РїРѕР»РЅС‹Р№ СЃС‚РµРє РґРѕР»Р¶РЅР° РїРµСЂРµРІС‹РґРµР»СЏС‚СЊСЃСЏ РїР°РјСЏС‚СЊ
+#ifndef __STACK_H__
+#define __STACK_H__
+
+#include <cstddef>
+#include <algorithm> 
+#include <stdexcept>
+#include <climits>
+
+template <typename T>
+class TStack
+{
+	int top;
+	size_t memSize;
+	T* pMem;
+public:
+
+	TStack() : top(-1), memSize(1), pMem(new T[memSize]) { }
+	TStack(const TStack& m): top(m.top), memSize(m.memSize), pMem(new T[memSize]){
+		for (int i = 0; i <= top; i++)
+			pMem[i] = m.pMem[i];
+	}
+
+	~TStack() { delete[] pMem; }
+
+	size_t size() const { return static_cast<size_t>(top + 1); }
+	bool IsEmpty() const { return top == -1; }
+
+	T Top() const {
+		if (IsEmpty()) {
+			throw std::out_of_range("Stack is empty");
+		}
+		return pMem[top];
+	}
+	void Pop() { 
+		if (IsEmpty()) {
+			throw std::out_of_range("Stack is empty");
+		}
+		--top;
+	}
+	void Push(const T& val) {
+		if (top == static_cast<int>(memSize) - 1) {
+			if (memSize > static_cast<size_t>(INT_MAX) / 2) {
+				throw std::out_of_range("Capacity overflow");
+			}
+			T* tmpMem = new T[memSize * 2];
+			std::copy(pMem, pMem + (top + 1), tmpMem);
+			delete[] pMem;
+			pMem = tmpMem;
+			memSize *= 2;
+		}
+		pMem[++top] = val;
+	}
+
+	void Clear() noexcept { top = -1; }
+
+	TStack& operator=(const TStack& m) {
+		if (this == &m) return *this;
+
+		delete[] pMem;
+		top = m.top;
+		memSize = m.memSize;
+		pMem = new T[memSize];
+		for (int i = 0; i <= top; i++)
+			pMem[i] = m.pMem[i];
+		return *this;
+	}
+
+};
+
+#endif
