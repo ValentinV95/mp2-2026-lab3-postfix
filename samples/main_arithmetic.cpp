@@ -1,7 +1,8 @@
 // реализация пользовательского приложения
-#include<iostream>
-#include<map>
+#include <iostream>
+#include <map>
 #include <string>
+#include <vector>
 #include "arithmetic.h"
 
 using namespace std;
