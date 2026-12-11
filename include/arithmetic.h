@@ -29,10 +29,16 @@ public:
     std::string getpostfix() const;
     double calculate() const;
     std::vector<ExprPart> split() const;                       // разбор
+    void setvariable(const std::string& name, double value);
 private:
+    struct Variable {
+        std::string name;
+        double value;
+    };
+    std::vector<Variable> variables;
     std::string infix;
-    std::string infixtopostfix(const std::vector<ExprPart>&) const;  // перевод
-    double evalpostfix(const std::string& postfix) const;      // вычисление
+    std::vector<ExprPart> infixtopostfix(const std::vector<ExprPart>&) const; //перевод
+    double evalpostfix(const std::vector<ExprPart>& postfix_parts) const; //вычисление
 };
 
 #endif
