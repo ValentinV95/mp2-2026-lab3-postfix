@@ -4,7 +4,7 @@
 #include <iostream>
 #include <vector>
 #include <stdexcept>
-#include <algorithm>
+
 
 using namespace std;
 
@@ -52,3 +52,5 @@ class TStack
             mas.clear();
         }
 };
+
+#endif
