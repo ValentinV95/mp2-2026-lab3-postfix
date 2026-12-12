@@ -20,10 +20,13 @@ enum struct Type{   //тип лексемы
 };
 
 //класс лексем
-struct Lexem_type { 
+struct Lexem_type {
 	Type type_lexem;
 	std::string name_lexem;           //сама лексема
 	int position;                     //позиция в инфиксной форме начала лексемы
+
+	Lexem_type() = default;
+	Lexem_type(Type t, const std::string& name, size_t pos): type_lexem(t), name_lexem(name), position(pos) { }
 };
 
 class TArithmetic {
