@@ -1,9 +1,84 @@
-// объявление и реализация шаблонного стека
-// стек поддерживает операции: 
-// - вставка элемента, 
-// - извлечение элемента, 
-// - просмотр верхнего элемента (без удаления)
-// - проверка на пустоту, 
-// - получение количества элементов в стеке
-// - очистка стека
-// при вставке в полный стек должна перевыделяться память
+#include <cstddef>
+#include <stdexcept>
+
+template <class T>
+class TStack
+{
+private:
+  T* data;  // СЌР»РµРјРµРЅС‚С‹ СЃС‚РµРєР°
+  size_t capacity; // СЂР°Р·РјРµСЂ РІС‹РґРµР»РµРЅРЅРѕР№ РїР°РјСЏС‚Рё
+  size_t count; // РєРѕР»РёС‡РµСЃС‚РІРѕ СЌР»РµРјРµРµС‚РѕРІ
+
+void Grow()
+{
+  size_t newCapacity = capacity * 2;
+  T* newData = new T[newCapacity];
+  for(size_t i = 0; i < count; i++)
+    newData[i] = data[i];
+  delete[] data;
+  data = newData;
+  capacity = newCapacity;
+}
+
+public:
+  explicit TStack(size_t initialCapacity = 16) : data(0), capacity(initialCapacity), count(0)
+  {
+    if (capacity == 0)
+      throw std::invalid_argument("stack capacity must be positive");
+    data = new T[capacity];
+  }
+  TStack(const TStack& other) : data(new T[other.capacity]), capacity(other.capacity), count(other.count)
+  {
+    for (size_t i = 0; i < count; i++)
+      data[i] = other.data[i];
+  }
+
+  TStack& operator= (const TStack& other)
+  {
+    if (this != &other)
+    {
+      T* newData = new T[other.capacity];
+      for(size_t i = 0; i < other.count; i++)
+        newData[i] = other.data[i];
+      delete[] data;
+      data = newData;
+      capacity = other.capacity;
+      count = other.count;
+    }
+    return *this;
+  }
+~TStack() { delete[] data; }
+
+//РІСЃС‚Р°РІРєР° СЌР»РµРјРµРЅС‚Р°
+void Push(const T& value)
+{
+  if (count == capacity)
+  {
+    T copy = value;
+    Grow();
+    data[count++] = copy;
+  }
+  else
+    data[count++] = value;
+}
+
+//РёР·РІР»РµС‡РµРЅРёРµ СЌР»РµРјРµРЅС‚Р°
+T Pop()
+{
+  if (IsEmpty())
+    throw std::out_of_range("stack is empty");
+  return data[--count];
+}
+
+//РїСЂРѕСЃРјРѕС‚СЂ РІРµСЂС…РЅРµРіРѕ СЌР»РµРјРµРЅС‚Р° Р±РµР· СѓРґР°Р»РµРЅРёСЏ
+const T& Top() const
+{
+  if (IsEmpty())
+    throw std::out_of_range("stack is empty");
+  return data[count - 1];
+}
+
+  bool IsEmpty() const { return count == 0; }
+  size_t Size() const { return count; }
+  void Clear() { count = 0; }
+};
