@@ -24,7 +24,7 @@ static bool ReadValue(const std::string& name, double& value)
       return false;
     try
     {
-      value = TPostfix(line).calculate();
+      value = TPostfix(line).Calculate();
       return true;
     }
     catch (const TExpressionError& error)
@@ -57,9 +57,9 @@ int main()
         double value = 0;
         if (!ReadValue(names[i], value))
           return 0;
-        expression.setvariable(names[i], value);
+        expression.SetVariable(names[i], value);
       }
-      std::cout << "Результат: " << expression.calculate() << "\n";
+      std::cout << "Результат: " << expression.Calculate() << "\n";
     }
     catch (const TExpressionError& error)
     {
